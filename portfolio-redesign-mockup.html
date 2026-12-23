@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Md. Abdullah Al Imran — backend developer in Dhaka, Bangladesh. UIU CSE '26, Project Show champion, building web apps and automation on Linux.">
+<link rel="icon" href="data:,">
+<title>Md. Abdullah Al Imran — Backend Developer</title>
+<style>
+  :root{
+    --bg:#f6f1e7; --surface:#fbf8f1; --ink:#1d2420; --muted:#46524b;
+    --line:#d8d0bf; --btn:#16432f; --btn-ink:#ffffff; --accent:#16432f;
+    --focus:#0b5cad;
+  }
+  html[data-theme="dark"]{
+    --bg:#121613; --surface:#181d19; --ink:#ede8da; --muted:#bcc3b6;
+    --line:#333a34; --btn:#2e7d4f; --btn-ink:#ffffff; --accent:#9fd0b2;
+    --focus:#8ec5ff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:400 17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    transition:background-color .2s ease,color .2s ease;
+  }
+  h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:500;line-height:1.12;margin:0}
+  a{color:var(--accent)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* Sticky nav */
+  header.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .brand{font-family:Georgia,serif;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap}
+  nav{display:flex;align-items:center;gap:4px}
+  nav a{color:var(--muted);text-decoration:none;font-size:15px;padding:10px 10px;min-height:40px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+  nav a:hover{color:var(--ink)}
+  nav a.active{color:var(--ink);border-bottom-color:var(--accent)}
+  .theme-btn{margin-left:8px;min-width:44px;min-height:40px;padding:8px 12px;background:transparent;color:var(--ink);
+    border:1px solid var(--line);border-radius:6px;font:inherit;font-size:14px;cursor:pointer;transition:border-color .18s ease}
+  .theme-btn:hover{border-color:var(--muted)}
+
+  section{padding:72px 0;scroll-margin-top:80px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:36px}
+  .section-head h2{font-size:34px}
+  .section-head span{color:var(--muted);font-size:15px;text-align:right}
+
+  /* Hero */
+  .hero{padding:76px 0 64px}
+  .availability{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px;margin:0 0 26px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#2e7d4f;flex:none}
+  html[data-theme="dark"] .dot{background:#7fc79b}
+  .hero h1{font-size:clamp(42px,7vw,76px);max-width:14ch;letter-spacing:-.01em}
+  .role{font-size:clamp(19px,2.6vw,23px);line-height:1.5;color:var(--muted);max-width:62ch;margin:28px 0 0}
+  .role strong{color:var(--ink);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:6px;
+    font-size:16px;text-decoration:none;transition:opacity .18s ease,border-color .18s ease}
+  .btn-primary{background:var(--btn);color:var(--btn-ink);border:1px solid var(--btn)}
+  .btn-primary:hover{opacity:.88}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--muted)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:60px}
+  .proof div{padding:22px 24px 22px 0}
+  .proof div+div{border-left:1px solid var(--line);padding-left:24px}
+  .proof b{display:block;font-family:Georgia,serif;font-weight:500;font-size:26px;line-height:1.2}
+  .proof span{color:var(--muted);font-size:15px}
+
+  /* Work */
+  .project{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:44px;padding:36px 0;border-bottom:1px solid var(--line)}
+  .project:first-of-type{padding-top:4px}
+  .project:last-of-type{border-bottom:0;padding-bottom:4px}
+  .p-meta{color:var(--muted);font-size:15px;margin:6px 0 10px}
+  .p-meta b{color:var(--accent);font-weight:600}
+  .project h3{font-size:31px}
+  .project p.desc{color:var(--muted);margin:0 0 18px;max-width:60ch}
+  .stack{font-size:15px;margin:0 0 18px}
+  .p-links{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0}
+  .p-links a{font-size:16px;text-underline-offset:4px;padding:6px 0;min-height:36px;display:inline-flex;align-items:center}
+
+  /* Skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+  .skill-group{padding:26px 28px 8px 0;border-bottom:1px solid var(--line)}
+  .skill-group h3{font-size:21px;margin-bottom:14px}
+  .skill-group ul{list-style:none;margin:0;padding:0}
+  .skill-group li{padding:7px 0;color:var(--muted);border-top:1px solid var(--line)}
+  .skill-group li:first-child{border-top:0}
+
+  /* Education + contact */
+  .edu{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:44px}
+  .edu h3{font-size:27px;margin-bottom:10px}
+  .edu p{color:var(--muted);margin:0;max-width:58ch}
+  .edu .fact{border-top:1px solid var(--line);padding:14px 0}
+  .edu .fact b{display:block;font-family:Georgia,serif;font-weight:500;font-size:24px}
+  .edu .fact span{color:var(--muted);font-size:15px}
+  .contact h2{font-size:clamp(34px,5vw,52px);max-width:18ch}
+  .contact p{color:var(--muted);max-width:58ch;margin:20px 0 0}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+  footer a{color:var(--muted);text-underline-offset:4px;padding:4px 0}
+  footer a:hover{color:var(--ink)}
+  .foot-links{display:flex;gap:20px}
+
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    section{padding:52px 0}
+    .hero{padding:48px 0 44px}
+    .brand{font-size:17px}
+    nav a{padding:10px 6px;font-size:14px}
+    nav a.hide-s{display:none}
+    .proof{grid-template-columns:1fr}
+    .proof div{padding:16px 0}
+    .proof div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}
+    .project{grid-template-columns:1fr;gap:12px;padding:30px 0}
+    .p-meta{margin-top:0}
+    .skills{grid-template-columns:1fr}
+    .skill-group{padding-right:0}
+    .edu{grid-template-columns:1fr;gap:24px}
+    .section-head{flex-direction:column;gap:4px}
+    .section-head span{text-align:left}
+    .actions .btn{flex:1 1 auto}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Abdullah Al Imran</a>
+    <nav aria-label="Sections">
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#skills" data-nav="skills" class="hide-s">Skills</a>
+      <a href="#education" data-nav="education" class="hide-s">Education</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="hero" aria-label="Introduction">
+    <p class="availability"><span class="dot" aria-hidden="true"></span> Open to work · Dhaka, Bangladesh</p>
+    <h1>Md. Abdullah Al Imran</h1>
+    <p class="role"><strong>Backend developer.</strong> I build web apps and automation on Linux,
+      with a current focus on cloud/DevOps and AI agent workflows.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/imran-bhuiyan" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/md-abdullah-al-imran-bhuiyan" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="proof">
+      <div><b>Champion</b><span>UIU CSE Project Show, Summer 2026</span></div>
+      <div><b>UIU CSE &rsquo;26</b><span>BSc in Computer Science, CGPA 3.20</span></div>
+      <div><b>Live product</b><span>ConsoleTheory, at consoletheory.com</span></div>
+    </div>
+  </section>
+
+  <section id="work" aria-label="Selected work">
+    <div class="section-head"><h2>Selected work</h2></div>
+
+    <article class="project">
+      <div>
+        <p class="p-meta"><b>Live</b> · Gaming editorial platform</p>
+        <h3>ConsoleTheory</h3>
+      </div>
+      <div>
+        <p class="desc">A gaming editorial platform, live at consoletheory.com.</p>
+        <p class="p-links"><a href="https://consoletheory.com" target="_blank" rel="noopener">Visit consoletheory.com &#8599;</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <p class="p-meta"><b>Champion</b> · UIU CSE Project Show, Summer 2026</p>
+        <h3>Blockchain-Assisted Green MRV Wrapper</h3>
+      </div>
+      <div>
+        <p class="desc">A Python wrapper that measures ML training energy and CO&#8322; emissions
+          and anchors MRV record hashes on Ganache, so a reported footprint can be verified later.</p>
+        <p class="stack">Python · Ganache</p>
+        <p class="p-links"><a href="https://github.com/imran-bhuiyan/blockchain-assisted-green-mrv-wrapper" target="_blank" rel="noopener">GitHub repository &#8599;</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <p class="p-meta">ML / NLP · Research project</p>
+        <h3>Bangla Dialect Normalization</h3>
+      </div>
+      <div>
+        <p class="desc">Comparative evaluation of transformer models normalizing five Bangla
+          dialects to Standard Bangla, reaching 90.37% F1.</p>
+        <p class="stack">Transformers · Jupyter Notebook</p>
+        <p class="p-links"><a href="https://github.com/imran-bhuiyan/bangla-dialect-normalization" target="_blank" rel="noopener">GitHub repository &#8599;</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <p class="p-meta"><b>Champion</b> · Project Show, Fall 2024</p>
+        <h3>CholoSave</h3>
+      </div>
+      <div>
+        <p class="desc">Champion project at the Fall 2024 Project Show.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills" aria-label="Skills">
+    <div class="section-head"><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="skill-group">
+        <h3>Build</h3>
+        <ul><li>TypeScript</li><li>Next.js</li><li>React</li><li>JavaScript</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Backend &amp; data</h3>
+        <ul><li>Python</li><li>Node.js</li><li>Laravel</li><li>MySQL</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Systems</h3>
+        <ul><li>Linux</li><li>Automation</li><li>Cloud / DevOps</li><li>AI agent workflows</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" aria-label="Education">
+    <div class="section-head"><h2>Education</h2><span>United International University</span></div>
+    <div class="edu">
+      <div>
+        <h3>BSc in Computer Science &amp; Engineering</h3>
+        <p>Graduated 2026 from United International University (UIU). Champion of the UIU CSE
+          Project Show in Summer 2026 with the Blockchain-Assisted Green MRV Wrapper.</p>
+      </div>
+      <div>
+        <div class="fact"><b>3.20</b><span>CGPA</span></div>
+        <div class="fact"><b>2026</b><span>Graduation year</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-label="Contact">
+    <h2>Open to backend and full-stack roles.</h2>
+    <p>Based in Dhaka, Bangladesh. The fastest way to reach me is LinkedIn; code and project
+      history are on GitHub.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/md-abdullah-al-imran-bhuiyan" target="_blank" rel="noopener">Message on LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/imran-bhuiyan" target="_blank" rel="noopener">github.com/imran-bhuiyan</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Md. Abdullah Al Imran · Dhaka, Bangladesh</span>
+    <span class="foot-links">
+      <a href="https://github.com/imran-bhuiyan" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/md-abdullah-al-imran-bhuiyan" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var themeBtn=document.getElementById('themeBtn');
+  function setTheme(t){
+    root.setAttribute('data-theme',t);
+    themeBtn.textContent=(t==='dark')?'Light':'Dark';
+    themeBtn.setAttribute('aria-pressed',t==='dark'?'true':'false');
+  }
+  if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){setTheme('dark');}
+  themeBtn.addEventListener('click',function(){
+    setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');
+  });
+
+  if('IntersectionObserver' in window){
+    var links={};
+    document.querySelectorAll('[data-nav]').forEach(function(a){links[a.getAttribute('data-nav')]=a;});
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          Object.keys(links).forEach(function(k){links[k].classList.toggle('active',k===en.target.id);});
+        }
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    ['work','skills','education','contact'].forEach(function(id){
+      var s=document.getElementById(id); if(s) spy.observe(s);
+    });
+  }
+})();
+</script>
+</body>
+</html>
